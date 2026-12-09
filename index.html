@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHROMASCAPE — Expressive Wallpaper Studio</title>
+  <meta name="description" content="Expressive wallpaper discovery studio for Mobile & Desktop powered by the Pexels API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Refined Architectural Studio Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="studio-spotlight"></div>
+    <div class="studio-grid-overlay"></div>
+    <div class="aura aura-primary" id="auraPrimary"></div>
+    <div class="aura aura-secondary" id="auraSecondary"></div>
+    <div class="studio-vignette"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#" class="brand" id="brandReset" aria-label="Chromascape Home">
+        <span class="brand-prism" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3L29 25H3L16 3Z" stroke="url(#prismGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 9L23.5 22H8.5L16 9Z" fill="url(#prismGrad)" fill-opacity="0.3"/>
+            <defs>
+              <linearGradient id="prismGrad" x1="3" y1="3" x2="29" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF6B9D"/>
+                <stop offset="0.5" stop-color="#A855F7"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">CHROMASCAPE</span>
+        <span class="brand-tag">PEXELS STUDIO</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="nav-pill-btn" id="openSavedBtn" type="button" aria-label="Open saved wallpapers">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Saved</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+
+        <button class="api-status-btn" id="openApiModalBtn" type="button" title="Configure Pexels API Key">
+          <span class="status-dot" id="apiStatusDot"></span>
+          <span id="apiStatusLabel">Demo Showcase</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Expressive Editorial Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <span class="kicker-pulse"></span>
+          <span>4K DESKTOP &bull; 9:16 MOBILE &bull; LIVE DEVICE STUDIO</span>
+        </div>
+        <h1 class="hero-title">
+          Expressive pixels for <span class="gradient-ink">every screen</span> you touch.
+        </h1>
+        <p class="hero-subtitle">
+          Discover crisp portrait lockscreens and cinematic ultrawide backdrops powered by Pexels. Test them live inside interactive phone and monitor frames before downloading.
+        </p>
+
+        <!-- Search & Primary Device Switcher -->
+        <div class="hero-controls">
+          <form class="search-bar" id="searchForm" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search moods, e.g. 'supercar', 'aurora', 'cyberpunk'..."
+              autocomplete="off"
+              aria-label="Search wallpapers"
+            />
+            <kbd class="kbd-hint" title="Press / to search">/</kbd>
+            <button type="submit" class="search-submit">Explore</button>
+          </form>
+
+          <!-- Device Orientation Segmented Control -->
+          <div class="device-switcher" role="tablist" aria-label="Target device orientation">
+            <button class="device-tab active" data-device="all" role="tab" aria-selected="true" type="button">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="14" height="10" rx="2"/>
+                <rect x="15" y="9" width="7" height="12" rx="1.5"/>
+              </svg>
+              <span>All Screens</span>
+            </button>
+            <button class="device-tab" data-device="mobile" role="tab" aria-selected="false" type="button">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                <path d="M11 18h2"/>
+              </svg>
+              <span>Mobile 9:16</span>
+            </button>
+            <button class="device-tab" data-device="desktop" role="tab" aria-selected="false" type="button">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+              <span>Desktop 16:9</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Device Pairing Showcase -->
+      <div class="hero-stage" aria-label="Featured Mobile and Desktop wallpaper preview">
+        <div class="stage-desktop-card" id="heroDesktopCard" title="Click to preview featured Desktop wallpaper">
+          <div class="stage-chrome">
+            <span></span><span></span><span></span>
+            <span class="stage-label">DESKTOP 4K</span>
+          </div>
+          <img id="heroDesktopImg" src="" alt="Featured desktop wallpaper" />
+          <div class="stage-caption">
+            <span id="heroDesktopTitle">Aurora Peaks</span>
+            <span class="mono-pill">16:9</span>
+          </div>
+        </div>
+
+        <div class="stage-mobile-card" id="heroMobileCard" title="Click to preview featured Mobile wallpaper">
+          <div class="stage-notch"></div>
+          <div class="stage-mobile-clock" id="heroMobileClock">12:46</div>
+          <img id="heroMobileImg" src="" alt="Featured mobile wallpaper" />
+          <div class="stage-caption-sm">
+            <span class="mono-pill">9:16</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Filter & Color Palette Dock -->
+    <section class="filter-dock" aria-label="Categories and color filters">
+      <div class="filter-row">
+        <div class="category-scroll" id="categoryBar">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="filter-meta-row">
+        <div class="color-palette" id="colorPalette" aria-label="Filter by dominant color">
+          <span class="palette-label">Hue</span>
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="results-meta">
+          <span class="meta-chip" id="activeModeChip">Showing All</span>
+          <span class="meta-count" id="resultsCount">0 wallpapers</span>
+          <button class="shuffle-btn" id="shuffleBtn" type="button" title="Shuffle / Surprise Me">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 3 21 3 21 8"/>
+              <line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/>
+              <line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+            <span>Surprise</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wallpaper Gallery Grid -->
+    <section class="gallery-section">
+      <div class="gallery-grid" id="galleryGrid" data-device="all">
+        <!-- Wallpaper cards rendered here -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-orb"></div>
+        <h3>No matching wallpapers found</h3>
+        <p>Try clearing the color hue filter or switching to a broader keyword.</p>
+        <button class="btn-primary" id="resetFiltersBtn" type="button">Reset All Filters</button>
+      </div>
+
+      <!-- Load More / Pagination -->
+      <div class="load-more-wrap" id="loadMoreWrap">
+        <button class="load-more-btn" id="loadMoreBtn" type="button">
+          <span>Load More Wallpapers</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        <strong>CHROMASCAPE</strong> &mdash; Expressive Wallpaper Studio. Photography powered by
+        <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>.
+      </p>
+      <p class="footer-hints">
+        Shortcuts: <kbd>/</kbd> Search &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> Browse in Studio &bull; <kbd>Esc</kbd> Close
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Device Studio Preview Modal -->
+  <div class="modal-backdrop hidden" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="studio-dialog">
+      <button class="studio-close" id="closeStudioBtn" type="button" aria-label="Close studio preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Left Stage: Device Mockups -->
+      <div class="studio-stage">
+        <div class="studio-stage-toolbar">
+          <div class="mockup-tabs" role="tablist" aria-label="Device mockup mode">
+            <button class="mockup-tab active" data-mockup="mobile-lock" type="button">Phone Lock</button>
+            <button class="mockup-tab" data-mockup="mobile-home" type="button">Phone Home</button>
+            <button class="mockup-tab" data-mockup="desktop" type="button">Desktop</button>
+            <button class="mockup-tab" data-mockup="raw" type="button">Raw Canvas</button>
+          </div>
+
+          <div class="stage-nav-arrows">
+            <button class="icon-circle-btn" id="prevWallBtn" type="button" title="Previous wallpaper (Left Arrow)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="icon-circle-btn" id="nextWallBtn" type="button" title="Next wallpaper (Right Arrow)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mockup-viewport" id="mockupViewport">
+          <!-- Populated dynamically by DevicePreview.js -->
+        </div>
+      </div>
+
+      <!-- Right Inspector: Metadata, Live Tweaks & Downloads -->
+      <aside class="studio-inspector">
+        <div class="inspector-header">
+          <div class="inspector-badges">
+            <span class="orient-badge" id="studioOrientBadge">MOBILE &amp; DESKTOP</span>
+            <span class="res-badge" id="studioResBadge">3000 &times; 2000</span>
+          </div>
+          <h2 id="studioTitle">Wallpaper Title</h2>
+          <div class="photographer-row">
+            <span>Photo by</span>
+            <a id="studioPhotographer" href="#" target="_blank" rel="noopener noreferrer">Photographer</a>
+            <span>&bull;</span>
+            <a id="studioPexelsLink" href="#" target="_blank" rel="noopener noreferrer">View on Pexels &nearr;</a>
+          </div>
+        </div>
+
+        <!-- Dominant Color & Palette -->
+        <div class="inspector-block">
+          <div class="block-label">Dominant Tone</div>
+          <div class="color-copy-row">
+            <button class="swatch-copy-btn" id="copyHexBtn" type="button" title="Click to copy HEX color">
+              <span class="swatch-dot" id="studioColorDot"></span>
+              <span class="mono-text" id="studioHexText">#000000</span>
+              <span class="copy-hint">Copy</span>
+            </button>
+            <button class="fav-studio-btn" id="studioFavBtn" type="button">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              <span id="studioFavText">Save</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Non-Destructive Preview & Export Adjustments -->
+        <div class="inspector-block">
+          <div class="block-header-row">
+            <span class="block-label">Studio Look Tweaks</span>
+            <button class="text-reset-btn" id="resetTweaksBtn" type="button">Reset</button>
+          </div>
+
+          <label class="slider-control">
+            <div class="slider-meta">
+              <span>Lockscreen Dim</span>
+              <span class="mono-text" id="dimValLabel">0%</span>
+            </div>
+            <input type="range" id="dimSlider" min="0" max="65" value="0" />
+          </label>
+
+          <label class="slider-control">
+            <div class="slider-meta">
+              <span>Glass Blur</span>
+              <span class="mono-text" id="blurValLabel">0px</span>
+            </div>
+            <input type="range" id="blurSlider" min="0" max="24" value="0" />
+          </label>
+
+          <label class="toggle-control">
+            <span>Monochrome Noir</span>
+            <input type="checkbox" id="monoToggle" />
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+
+        <!-- Download Options -->
+        <div class="inspector-block">
+          <div class="block-label">Download Wallpaper</div>
+          <div class="download-grid">
+            <button class="dl-btn primary" data-preset="mobile" type="button">
+              <span class="dl-title">Mobile Pro</span>
+              <span class="dl-sub">1290 &times; 2796</span>
+            </button>
+            <button class="dl-btn primary" data-preset="desktop" type="button">
+              <span class="dl-title">Desktop 4K</span>
+              <span class="dl-sub">3840 &times; 2160</span>
+            </button>
+            <button class="dl-btn" data-preset="ultrawide" type="button">
+              <span class="dl-title">Ultrawide</span>
+              <span class="dl-sub">3440 &times; 1440</span>
+            </button>
+            <button class="dl-btn" data-preset="original" type="button">
+              <span class="dl-title">Original Raw</span>
+              <span class="dl-sub">Full Source</span>
+            </button>
+          </div>
+
+          <button class="dl-edited-btn" id="downloadEditedBtn" type="button">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export Current Preview with Tweaks (PNG)</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Saved Collection Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="savedDrawer" role="dialog" aria-modal="true" aria-label="Saved wallpapers">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3>Saved Collection</h3>
+          <p id="drawerSubtitle">0 curated wallpapers saved locally</p>
+        </div>
+        <button class="icon-circle-btn" id="closeDrawerBtn" type="button" aria-label="Close saved drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-filters">
+        <button class="drawer-filter active" data-saved-filter="all" type="button">All</button>
+        <button class="drawer-filter" data-saved-filter="mobile" type="button">Mobile</button>
+        <button class="drawer-filter" data-saved-filter="desktop" type="button">Desktop</button>
+        <button class="drawer-clear-btn" id="clearSavedBtn" type="button">Clear All</button>
+      </div>
+
+      <div class="drawer-list" id="savedList">
+        <!-- Saved items rendered here -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Pexels API Key Configuration Modal -->
+  <div class="modal-backdrop hidden" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="api-dialog">
+      <button class="studio-close" id="closeApiModalBtn" type="button" aria-label="Close API settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="api-dialog-header">
+        <span class="api-pill">PEXELS API v1</span>
+        <h3 id="apiModalTitle">Connect Your Pexels API Key</h3>
+        <p>
+          Unlock unlimited live search across millions of high-resolution Mobile &amp; Desktop photos. Your key stays strictly in your browser&rsquo;s <code>localStorage</code> (or <code>.env</code> if using the local Python server).
+        </p>
+      </div>
+
+      <form id="apiKeyForm" class="api-form">
+        <label class="api-input-label" for="apiKeyInput">Pexels API Key</label>
+        <div class="api-input-group">
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="Paste your Pexels API key here..."
+            autocomplete="off"
+          />
+          <button type="button" class="toggle-vis-btn" id="toggleKeyVisBtn">Show</button>
+        </div>
+        <div class="api-feedback" id="apiFeedback"></div>
+
+        <div class="api-actions">
+          <button type="submit" class="btn-primary" id="saveApiKeyBtn">Verify &amp; Connect</button>
+          <button type="button" class="btn-ghost" id="useDemoModeBtn">Use Demo Showcase</button>
+        </div>
+      </form>
+
+      <div class="api-footer-note">
+        Don&rsquo;t have a key? Grab a free instant key at
+        <a href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer">pexels.com/api &nearr;</a>
+        <span id="rateLimitInfo" class="rate-limit-info"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
